@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
 import { ChevronRight, LogOut, MoreHorizontal, UserRound } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -118,10 +118,16 @@ export default function SidebarContent({
           collapsed ? "justify-center px-2" : "justify-between px-4"
         )}
       >
-        <Brand
-          collapsed={collapsed}
-          subtitle={collapsed ? null : "Attendance"}
-        />
+        <Link
+          to="/"
+          aria-label="MarkIt home"
+          className="focus-visible:ring-ring/40 rounded-lg outline-none focus-visible:ring-3"
+        >
+          <Brand
+            collapsed={collapsed}
+            subtitle={collapsed ? null : "Attendance"}
+          />
+        </Link>
       </div>
 
       <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-4">

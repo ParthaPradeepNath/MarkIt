@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   Eye,
@@ -12,8 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import LoginMockup from "@/components/LoginMockup";
-import { Brand, Logo } from "@/components/Logo";
+import { Brand } from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -65,45 +64,20 @@ export default function Login() {
     setForm({ email, password });
 
   return (
-    <div className="theme-fade bg-background relative min-h-dvh overflow-hidden dark:bg-[#121212]">
-      <div className="absolute top-5 right-5 z-20 sm:top-7 sm:right-8">
+    <div className="theme-fade bg-background flex min-h-dvh flex-col dark:bg-[#121212]">
+      <header className="flex w-full items-center justify-between px-6 py-6 lg:px-10">
+        <Link
+          to="/"
+          aria-label="MarkIt home"
+          className="focus-visible:ring-ring/40 rounded-lg outline-none focus-visible:ring-3"
+        >
+          <Brand />
+        </Link>
         <ThemeToggle />
-      </div>
+      </header>
 
-      <div className="relative mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-16 px-6 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-8">
-        {/* Brand panel — one soft wash, one headline, one signature visual. */}
-        <section className="relative hidden flex-col justify-center self-stretch lg:flex">
-          <div
-            aria-hidden="true"
-            className="brand-wash pointer-events-none absolute inset-y-0 -right-16 -left-[50vw] opacity-[0.09]"
-          />
-          <div className="relative">
-            <Brand subtitle="Attendance management" />
-
-            <h1 className="page-enter text-foreground mt-14 max-w-[19ch] text-[44px] leading-[1.08] font-semibold tracking-[-0.04em] xl:text-[50px]">
-              Attendance, without the busywork.
-            </h1>
-            <p className="text-muted-foreground mt-5 max-w-[42ch] text-[15px] leading-relaxed">
-              Take a full class in seconds, spot at-risk students early, and see
-              the whole term at a glance.
-            </p>
-
-            <LoginMockup className="mt-12" />
-          </div>
-        </section>
-
-        {/* Sign-in panel — the page itself is the surface, no floating card. */}
-        <section className="page-enter mx-auto w-full max-w-[400px]">
-          <div className="mb-8 flex flex-col items-center text-center lg:hidden">
-            <Logo className="size-10" />
-            <h1 className="mt-3 text-[26px] font-semibold tracking-[-0.03em]">
-              MarkIt
-            </h1>
-            <p className="text-muted-foreground mt-1 text-[13px]">
-              Attendance management
-            </p>
-          </div>
-
+      <main className="flex flex-1 items-center justify-center px-6 pb-12">
+        <section className="page-enter border-border/60 bg-card w-full max-w-[420px] rounded-2xl border p-6 shadow-[0_3px_10px_rgb(0,0,0,0.2)] sm:p-8">
           <header className="mb-8">
             <h2 className="text-foreground text-[26px] leading-tight font-semibold tracking-[-0.03em]">
               Welcome back
@@ -192,6 +166,16 @@ export default function Login() {
             </Button>
           </form>
 
+          <p className="text-muted-foreground mt-5 text-center text-[13px]">
+            New to MarkIt?{" "}
+            <Link
+              to="/sign-up"
+              className="text-primary font-medium hover:underline"
+            >
+              Create an account
+            </Link>
+          </p>
+
           <div className="my-7 flex items-center gap-3">
             <span className="bg-border h-px flex-1" />
             <span className="text-muted-foreground text-[12px]">
@@ -227,7 +211,7 @@ export default function Login() {
             ))}
           </div>
         </section>
-      </div>
+      </main>
     </div>
   );
 }

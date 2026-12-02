@@ -110,6 +110,7 @@ model Attendance {
 | Method | Endpoint                      | Description                                         | Auth |
 | ------ | ----------------------------- | --------------------------------------------------- | ---- |
 | POST   | `/api/auth/login`             | Teacher/student login, returns JWT                  | —    |
+| POST   | `/api/auth/register`          | Create a teacher or student account, returns JWT    | —    |
 | GET    | `/api/classes`                | List classes (filtered by teacher/student)          | JWT  |
 | POST   | `/api/classes`                | Create a new class                                  | JWT  |
 | GET    | `/api/students`               | List students (filter by class/batch)               | JWT  |
@@ -129,6 +130,27 @@ Content-Type: application/json
 
 { "email": "teacher@school.com", "password": "secret" }
 ```
+
+**Register**
+
+```http
+POST /api/auth/register
+Content-Type: application/json
+
+{
+  "role": "student",
+  "name": "Arjun Sharma",
+  "email": "arjun.sharma@student.school.com",
+  "password": "password123",
+  "rollNumber": "B01",
+  "batch": "Batch A"
+}
+```
+
+Use `"role": "teacher"` with just `name`, `email` and `password` to create a
+teacher account. Students are placed in the first class whose `batch` matches
+(compared case-insensitively); if none matches, they stay unassigned until a
+teacher enrolls them.
 
 **Mark Attendance (bulk)**
 

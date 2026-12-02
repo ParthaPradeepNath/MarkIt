@@ -38,6 +38,15 @@ export type User = {
   student?: (Student & { class?: ClassInfo | null }) | null;
 };
 
+export type RegisterPayload = {
+  role: Role;
+  name: string;
+  email: string;
+  password: string;
+  rollNumber?: string;
+  batch?: string;
+};
+
 export type AttendanceRecord = {
   id: string;
   classId: string;

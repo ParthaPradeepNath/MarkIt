@@ -6,7 +6,9 @@ import AppLayout from "@/components/layout/AppLayout";
 import { Logo } from "@/components/Logo";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
+import Signup from "@/pages/Signup";
 import type { Role } from "@/types";
 
 const TeacherDashboard = lazy(() => import("@/pages/TeacherDashboard"));
@@ -82,7 +84,10 @@ function App() {
       <AuthProvider>
         <ConfirmProvider>
           <Routes>
+            <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/sign-up" element={<Signup />} />
 
             <Route
               element={
@@ -133,7 +138,7 @@ function App() {
               <Route path="/profile" element={withSuspense(<Profile />)} />
             </Route>
 
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <Toaster position="top-right" closeButton />
         </ConfirmProvider>

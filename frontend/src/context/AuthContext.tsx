@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 
-import type { User } from "@/types";
+import type { RegisterPayload, User } from "@/types";
 
 import api from "../api/axios";
 
@@ -14,6 +14,7 @@ type AuthContextValue = {
   user: User | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<User>;
+  register: (payload: RegisterPayload) => Promise<User>;
   logout: () => void;
   setProfile: (updatedUser: User) => void;
 };
@@ -23,6 +24,12 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const persistSession = (token: string, nextUser: User) => {
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(nextUser));
+    setUser(nextUser);
+  };
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -45,9 +52,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       "/auth/login",
       { email, password }
     );
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
-    setUser(data.user);
+    persistSession(data.token, data.user);
+    return data.user;
+  };
+
+  const register = async (payload: RegisterPayload): Promise<User> => {
+    const { data } = await api.post<{ token: string; user: User }>(
+      "/auth/register",
+      payload
+    );
+    persistSession(data.token, data.user);
     return data.user;
   };
 
@@ -63,7 +77,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, setProfile }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, setProfile }}
+    >
       {children}
     </AuthContext.Provider>
   );
